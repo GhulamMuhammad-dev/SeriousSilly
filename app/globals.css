@@ -358,8 +358,12 @@
     position: absolute;
     inset: 0;
   }
-  .stage-clip[data-current] {
+  /* The outgoing clip stays right behind the one opening over it. */
+  .stage-clip[data-previous] {
     z-index: 1;
+  }
+  .stage-clip[data-current] {
+    z-index: 2;
   }
   /* The next clip opens from the ball, like the Silly field does. */
   .stage-clip[data-opening] {

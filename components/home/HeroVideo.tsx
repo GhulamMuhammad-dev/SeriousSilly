@@ -10,6 +10,7 @@ const PHONE = "(max-width: 47.99rem), (pointer: coarse) and (max-height: 31.25re
 const CLIPS = [
   { name: "hero_loop", poster: "/media/hero_loop_poster.webp", tint: "55%" },
   { name: "shooter_loop", poster: undefined, tint: "68%" },
+  { name: "card_loop", poster: undefined, tint: "66%" },
 ];
 
 /** The next clip opens this long before the current one ends. Longer than the CSS iris. */
@@ -86,6 +87,8 @@ export function HeroVideo() {
     if (index === currentRef.current) play();
   }
 
+  const previous = (current + CLIPS.length - 1) % CLIPS.length;
+
   return (
     <>
       <div className="stage-video" aria-hidden="true">
@@ -94,6 +97,7 @@ export function HeroVideo() {
             key={name}
             className="stage-clip"
             data-current={index === current || undefined}
+            data-previous={index === previous || undefined}
             data-opening={(swapped && index === current) || undefined}
             style={{ "--tint": tint } as React.CSSProperties}
           >
