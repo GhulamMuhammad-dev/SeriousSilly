@@ -128,7 +128,7 @@ Colours and type live in `@theme` at the top of `app/globals.css`. Set `data-fie
 
 - **Prediction and flight share one simulation** (`lib/bounce.ts`), which is why Serious mode is always right.
 - **`cacheComponents` is off.** All content is local, so pages are already static. The shop and work lists render per request so a shared filter link arrives filtered.
-- **The hero video picks its own file.** Phones get `public/media/hero_loop_mobile_720p.mp4`, everything else gets `hero_loop.mp4`, and each device downloads only one. It pauses off screen and does not start by itself when reduced motion is on. If you replace the footage, replace `hero_loop_poster.webp` with its first frame.
+- **The hero footage alternates.** The clips listed in `components/home/HeroVideo.tsx` play in order and start again. Each needs `<name>.mp4` and `<name>_mobile_720p.mp4` in `public/media`; phones download only the 720p files. Footage pauses off screen and does not start by itself when reduced motion is on. The first clip also needs a poster made from its first frame.
 - **There is no `loading.tsx`.** It would hide page content from visitors whose JavaScript fails. The ball in the navigation bounces while a page loads instead.
 - **Honeypot hits report a failure,** never a success, in case a browser filled the hidden field for a real person.
 - **Lists filter without JavaScript** because the filters are links.

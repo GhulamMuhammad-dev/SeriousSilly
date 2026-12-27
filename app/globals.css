@@ -354,18 +354,37 @@
     inset: 0;
     z-index: -2;
   }
-  .stage-video video {
+  .stage-clip {
+    position: absolute;
+    inset: 0;
+  }
+  .stage-clip[data-current] {
+    z-index: 1;
+  }
+  /* The next clip opens from the ball, like the Silly field does. */
+  .stage-clip[data-opening] {
+    animation: clip-open 0.8s var(--ease-launch);
+  }
+  @keyframes clip-open {
+    from {
+      clip-path: circle(0% at var(--bx) var(--by));
+    }
+    to {
+      clip-path: circle(150% at var(--bx) var(--by));
+    }
+  }
+  .stage-clip video {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: 78% 62%;
   }
   /* The tint that keeps the headline and the ball readable over the footage. */
-  .stage-video::after {
+  .stage-clip::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: color-mix(in srgb, var(--color-ink) 55%, transparent);
+    background: color-mix(in srgb, var(--color-ink) var(--tint), transparent);
   }
   .stage-silly {
     position: absolute;
