@@ -29,7 +29,7 @@ The headline is the tagline, WE TUNE THE BOUNCE. **Its full stop is a real ball.
 - **Serious.** Ink stage. The predicted path is drawn in full and the ball follows it exactly. The letters do not move. It lands and becomes a full stop again.
 - **Silly.** The stage flips to Lilac. The prediction gives up after three dots and a question mark. The letters get knocked about and the ball does not know when to stop.
 
-It counts bounces and remembers your best. It also works by tap and by keyboard. With reduced motion, launching draws the whole flight as a still row of circles, the brand's own Skip motif.
+It tells you how many times it bounced and when you beat your best. It also works by tap and by keyboard. With reduced motion, launching draws the whole flight as a still row of circles, the brand's own Skip motif.
 
 This is the brand promise as a toy: controls you can trust, results you did not expect.
 

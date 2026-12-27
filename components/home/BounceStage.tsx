@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { createStageEngine, type FlightResult, type StageEngine } from "./stage-engine";
 
@@ -8,8 +8,6 @@ const LINES = ["We tune", "the", "bounce"];
 const BEST_KEY = "serioussilly:best-bounces";
 const DEFAULT_SILLINESS = 15;
 const TAP_DISTANCE = 6;
-
-const pad = (value: number) => String(value).padStart(2, "0");
 
 function describeFlight({ bounces, silliness }: FlightResult, isBest: boolean) {
   const count = `${bounces} ${bounces === 1 ? "bounce" : "bounces"}.`;
@@ -20,7 +18,6 @@ function describeFlight({ bounces, silliness }: FlightResult, isBest: boolean) {
 }
 
 /* Best score lives in localStorage, which may be blocked. */
-const bestListeners = new Set<() => void>();
 function readBest() {
   try {
     return Number(localStorage.getItem(BEST_KEY)) || 0;
@@ -32,13 +29,8 @@ function saveBest(value: number) {
   try {
     localStorage.setItem(BEST_KEY, String(value));
   } catch {
-    return;
+    // Without storage, every good flight is a new best.
   }
-  bestListeners.forEach((listener) => listener());
-}
-function subscribeBest(listener: () => void) {
-  bestListeners.add(listener);
-  return () => void bestListeners.delete(listener);
 }
 
 export function BounceStage({ children }: { children: React.ReactNode }) {
@@ -49,9 +41,7 @@ export function BounceStage({ children }: { children: React.ReactNode }) {
   const touchedRef = useRef(false);
 
   const [silliness, setSilliness] = useState(DEFAULT_SILLINESS);
-  const [bounces, setBounces] = useState(0);
   const [result, setResult] = useState("");
-  const best = useSyncExternalStore(subscribeBest, readBest, () => 0);
 
   const mood = silliness > 50 ? "silly" : "serious";
 
@@ -64,7 +54,6 @@ export function BounceStage({ children }: { children: React.ReactNode }) {
         type: find<HTMLElement>(".stage-type"),
         letters: gsap.utils.toArray<HTMLElement>(".stage-letter", root),
         ball: find<HTMLElement>(".stage-ball"),
-        bumper: find<HTMLElement>(".stage-bumper"),
         canvas: find<HTMLCanvasElement>("canvas"),
       };
 
@@ -75,7 +64,6 @@ export function BounceStage({ children }: { children: React.ReactNode }) {
           const engine = createStageEngine(parts, {
             reducedMotion: Boolean(context.conditions?.reduce),
             getSilliness: () => sillinessRef.current,
-            onBounce: setBounces,
             onLand: (flight) => {
               const isBest = flight.bounces > readBest();
               if (isBest) saveBest(flight.bounces);
@@ -149,14 +137,9 @@ export function BounceStage({ children }: { children: React.ReactNode }) {
       <div className="stage" data-mood={mood}>
         <div className="stage-silly" />
         <canvas aria-hidden="true" className="pointer-events-none absolute inset-0 z-1 size-full" />
-        <div className="stage-bumper" aria-hidden="true" />
 
-        <div className="wrap">
-          <p aria-hidden="true" className="flex gap-6 pt-5 type-technical lg:pt-7">
-            <span>Bounces {pad(bounces)}</span>
-            <span>Best {pad(best)}</span>
-          </p>
-
+        {/* The space above the headline is room for the ball to fly. */}
+        <div className="wrap pt-10 lg:pt-12">
           <div className="stage-type pt-[0.8em] sm:pt-[0.42em]">
             {LINES.map((line, lineIndex) => (
               <span key={line} aria-hidden="true">

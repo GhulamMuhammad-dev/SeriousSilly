@@ -17,7 +17,6 @@ export type World = {
   /** Distance from the top of the stage to the floor the letters stand on. */
   floor: number;
   letters: Box[];
-  bumper: Box;
 };
 
 export type Ball = { position: Vector; velocity: Vector };
@@ -25,7 +24,6 @@ export type Ball = { position: Vector; velocity: Vector };
 export type Tuning = {
   gravity: number;
   bounce: number;
-  bumperBounce: number;
   maxThrow: number;
 };
 
@@ -38,7 +36,6 @@ export function tune(silliness: number): Tuning {
   return {
     gravity: mix(17, 8, silliness),
     bounce: mix(0.42, 0.9, silliness),
-    bumperBounce: mix(0.6, 1.35, silliness),
     maxThrow: mix(9.5, 12.5, silliness),
   };
 }
@@ -107,7 +104,6 @@ export function step(ball: Ball, world: World, tuning: Tuning, bounceScale = 1):
     position.y = BALL_RADIUS;
     record(bounceOff(ball, { x: 0, y: 1 }, bounce));
   }
-  record(collideBox(ball, world.bumper, tuning.bumperBounce * bounceScale));
   world.letters.forEach((box, index) => record(collideBox(ball, box, bounce), index));
 
   if (position.y > world.floor - BALL_RADIUS) {

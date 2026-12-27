@@ -22,14 +22,12 @@ type StageParts = {
   type: HTMLElement;
   letters: HTMLElement[];
   ball: HTMLElement;
-  bumper: HTMLElement;
   canvas: HTMLCanvasElement;
 };
 
 type StageOptions = {
   reducedMotion: boolean;
   getSilliness: () => number;
-  onBounce: (count: number) => void;
   onLand: (result: FlightResult) => void;
 };
 
@@ -43,7 +41,7 @@ const RETURN_SECONDS = 0.55;
 const TAP_THROW: Vector = { x: 0.32, y: 1.05 };
 
 export function createStageEngine(parts: StageParts, options: StageOptions) {
-  const { stage, type, letters, ball: ballElement, bumper, canvas } = parts;
+  const { stage, type, letters, ball: ballElement, canvas } = parts;
   const face = ballElement.firstElementChild as HTMLElement;
   const context = canvas.getContext("2d")!;
 
@@ -53,7 +51,6 @@ export function createStageEngine(parts: StageParts, options: StageOptions) {
     width: 1,
     floor: 1,
     letters: [],
-    bumper: { left: 0, top: 0, right: 0, bottom: 0 },
   };
   let phase: Phase = "resting";
   let ball: Ball = { position: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } };
@@ -87,7 +84,6 @@ export function createStageEngine(parts: StageParts, options: StageOptions) {
     world = {
       width: frame.width / em,
       floor: home.y + BALL_RADIUS,
-      bumper: toWorld(bumper.getBoundingClientRect()),
       letters: letters.map((letter) => {
         const box = toWorld(letter.getBoundingClientRect());
         return {
@@ -226,7 +222,7 @@ export function createStageEngine(parts: StageParts, options: StageOptions) {
         if (hit.letter !== null) knock(hit.letter, hit.speed, hit.at);
         if (hit.speed > COUNTED_SPEED) {
           squash = Math.min(0.32, hit.speed * 0.045);
-          if (counts) options.onBounce(++bounces);
+          bounces++;
         }
       }
       if (Math.round(clock / STEP) % 4 === 0) {
@@ -289,7 +285,6 @@ export function createStageEngine(parts: StageParts, options: StageOptions) {
     clock = 0;
     leftover = 0;
     trail = [];
-    if (counted) options.onBounce(0);
     ball = { position: { ...home }, velocity };
 
     if (options.reducedMotion) {
@@ -298,7 +293,6 @@ export function createStageEngine(parts: StageParts, options: StageOptions) {
       renderStillFlight(flight.path);
       ball = { position: { ...home }, velocity: { x: 0, y: 0 } };
       phase = "resting";
-      options.onBounce(flight.bounces);
       options.onLand({ bounces: flight.bounces, silliness: options.getSilliness() });
       return;
     }

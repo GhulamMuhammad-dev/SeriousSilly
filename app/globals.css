@@ -411,35 +411,9 @@
     border-radius: 50%;
     outline-color: currentColor;
   }
-  .stage-bumper {
-    position: absolute;
-    right: 0;
-    /* On phones it fills the gap beside the short second line. */
-    top: calc(2.5rem + var(--stage-type) * 1.72);
-    width: 0.75rem;
-    height: calc(var(--stage-type) * 0.62);
-    background: linear-gradient(
-      var(--bumper) 14%,
-      var(--bumper-mark) 14% 17%,
-      var(--bumper) 17% 83%,
-      var(--bumper-mark) 83% 86%,
-      var(--bumper) 86%
-    );
-    --bumper: var(--color-lilac);
-    --bumper-mark: var(--color-ink);
-  }
-  .stage[data-mood="silly"] .stage-bumper {
-    --bumper: var(--color-ink);
-    --bumper-mark: var(--color-lilac);
-  }
   @variant sm {
     .stage {
       --stage-type: min(16.4vw, 31svh, 19rem);
-    }
-    .stage-bumper {
-      top: 22%;
-      width: clamp(0.75rem, 1.6vw, 1.5rem);
-      height: 38%;
     }
   }
 
