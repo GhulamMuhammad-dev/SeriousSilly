@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { HeroVideo } from "./HeroVideo";
 import { createStageEngine, type FlightResult, type StageEngine } from "./stage-engine";
 
 const LINES = ["We tune", "the", "bounce"];
@@ -135,6 +136,7 @@ export function BounceStage({ children }: { children: React.ReactNode }) {
   return (
     <section ref={rootRef} aria-label="Introduction">
       <div className="stage" data-mood={mood}>
+        <HeroVideo />
         <div className="stage-silly" />
         <canvas aria-hidden="true" className="pointer-events-none absolute inset-0 z-1 size-full" />
 

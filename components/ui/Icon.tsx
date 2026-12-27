@@ -5,6 +5,7 @@ const PATHS = {
   menu: "M6 13H31M6 24H41M6 35H35",
   close: "M10 12L38 36M10 36L38 12",
   play: "M15 10L38 24L15 38Z",
+  pause: "M16 11V37M32 11V37",
   replay: "M8 18A17 17 0 1 1 9 32M8 7V18L19 16",
 } as const;
 
