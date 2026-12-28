@@ -11,6 +11,7 @@ import { SampleTag } from "@/components/ui/SampleTag";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
 import { ProjectPoster } from "@/components/work/ProjectPoster";
 import { getProject, projects, projectTypes } from "@/content/projects";
+import type { ProjectType } from "@/content/types";
 import { pageMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site";
 
@@ -29,6 +30,14 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">) {
   });
 }
 
+/** What each kind of project is called in structured data. */
+const SCHEMA_TYPES: Record<ProjectType, string> = {
+  film: "Movie",
+  series: "TVSeries",
+  brand: "CreativeWork",
+  cinematic: "CreativeWork",
+};
+
 /** Gallery pieces alternate wide and narrow; a last odd one takes the full row. */
 function gallerySpan(index: number, total: number) {
   if (index === total - 1 && index % 2 === 0) return "lg:col-span-12";
@@ -39,13 +48,13 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   const project = getProject((await params).slug);
   if (!project) notFound();
 
-  const { title, type, summary, sample, client, year, platforms, cover, trailer, link } = project;
+  const { title, type, summary, sample, client, year, formats, cover, trailer, link } = project;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const facts = [
     { label: "Type", value: projectTypes[type].label },
     client && { label: "Client", value: client },
     year && !sample && { label: "Year", value: year },
-    platforms && { label: "Platforms", value: platforms.join(", ") },
+    formats && { label: "Format", value: formats.join(", ") },
   ].filter((fact) => fact !== undefined && fact !== "" && fact !== false);
 
   return (
@@ -208,19 +217,18 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
       )}
 
       <ClosingCall
-        title="Got a jump that feels wrong?"
-        body="That’s our favourite kind of email. Send a build, a video or a paragraph."
+        title="Got a scene that falls flat?"
+        body="That’s our favourite kind of email. Send a script, a sketch or a paragraph."
       />
 
       {!sample && (
         <JsonLd
           data={{
-            "@type": type === "film" ? "Movie" : "VideoGame",
+            "@type": SCHEMA_TYPES[type],
             name: title,
             description: summary,
             url: absoluteUrl(`/work/${project.slug}`),
             image: absoluteUrl(`/work/${project.slug}/opengraph-image`),
-            ...(platforms && type !== "film" && { gamePlatform: platforms }),
             creator: { "@id": absoluteUrl("/#organization") },
           }}
         />

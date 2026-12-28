@@ -1,4 +1,5 @@
 import { LegalPage } from "@/components/LegalPage";
+import { products } from "@/content/products";
 import { studio } from "@/content/studio";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -26,17 +27,21 @@ export default function PrivacyPage() {
           heading: "What we collect automatically",
           body: [
             "To stop spam, the contact form counts messages from each visitor for one hour. The count is stored against a scrambled version of your IP address.",
-            "The website does not use analytics or advertising cookies. The game on the home page saves your best score in your own browser and never sends it to us.",
+            "The website does not use analytics or advertising cookies. The bouncing ball on the home page saves your best score in your own browser and never sends it to us.",
             "[To confirm: the hosting provider and what its server logs contain.]",
           ],
         },
-        {
-          heading: "Buying tools and courses",
-          body: [
-            "Purchases happen on our payment provider’s website, under its own privacy policy. We never see your card details.",
-            "[To add: the name of the payment provider and a link to its policy.]",
-          ],
-        },
+        ...(products.length > 0
+          ? [
+              {
+                heading: "Buying tools and courses",
+                body: [
+                  "Purchases happen on our payment provider’s website, under its own privacy policy. We never see your card details.",
+                  "[To add: the name of the payment provider and a link to its policy.]",
+                ],
+              },
+            ]
+          : []),
         {
           heading: "Your choices",
           body: [

@@ -14,11 +14,11 @@ import { posterSpan } from "@/lib/poster-rhythm";
 
 export const metadata = {
   ...pageMetadata({
-    title: "serioussilly. Independent game studio",
+    title: "serioussilly. Storytelling and animation studio",
     description: studio.description,
     path: "/",
   }),
-  title: { absolute: "serioussilly. Independent game studio" },
+  title: { absolute: "serioussilly. Storytelling and animation studio" },
 };
 
 export default function HomePage() {
@@ -27,11 +27,11 @@ export default function HomePage() {
 
   return (
     <>
-      <h1 className="sr-only">serioussilly, an independent game studio. We tune the bounce.</h1>
+      <h1 className="sr-only">serioussilly, a storytelling and animation studio. We tune the bounce.</h1>
       <BounceStage>
         <p className="max-w-[46ch]">
-          We’re an independent game and entertainment studio. We build games where the controls
-          behave and the results don’t, for ourselves and for publishers, brands and startups.
+          We’re a storytelling and animation studio. We write, design and animate films, series,
+          brand stories and game cinematics, and we care a lot about the pause before the fall.
         </p>
         <div className="mt-6 flex flex-wrap gap-2 sm:gap-3">
           <ButtonLink href="/contact">Start a project</ButtonLink>
@@ -87,11 +87,10 @@ export default function HomePage() {
         <section aria-labelledby="shop-heading" className="wrap section-y">
           <div className="columns-brand items-end gap-y-4 pb-8 lg:pb-12">
             <h2 id="shop-heading" className="col-span-4 type-display lg:col-span-7">
-              Take our tools home
+              Take something home
             </h2>
             <p className="col-span-4 max-w-[40ch] lg:col-span-5">
-              The settings, sheets and lessons we use ourselves, packed for people making their own
-              games.
+              The things we use ourselves, packed for people telling their own stories.
             </p>
           </div>
           <ul className="grid gap-4 lg:gap-6">
@@ -102,14 +101,14 @@ export default function HomePage() {
             ))}
           </ul>
           <Link href="/shop" className="mt-8 inline-flex min-h-11 items-center text-link">
-            See all tools and courses
+            See everything in the shop
           </Link>
         </section>
       )}
 
       <ClosingCall
-        title="What happens if we make yours?"
-        body="Tell us what you want people to play. A rough idea is plenty."
+        title="What happens next in yours?"
+        body="Tell us the story, or the half of it you have. A rough idea is plenty."
       />
     </>
   );

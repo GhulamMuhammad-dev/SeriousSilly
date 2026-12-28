@@ -19,8 +19,8 @@ export function ProjectPoster({
   heading?: "h2" | "h3";
   className?: string;
 }) {
-  const { slug, title, type, summary, platforms, cover, field, sample } = project;
-  const facts = [projectTypes[type].label, ...(platforms ?? [])];
+  const { slug, title, type, summary, formats, cover, field, sample } = project;
+  const facts = [projectTypes[type].label, ...(formats ?? [])];
 
   return (
     <article data-field={field} className={`poster @container relative h-full overflow-clip ${className}`}>

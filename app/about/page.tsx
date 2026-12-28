@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "serioussilly is an independent game and entertainment studio. One half of our name cares about every frame. The other half moves the landing spot.",
+    "serioussilly is an independent storytelling and animation studio. One half of our name cares about every frame. The other half moves the ground.",
   path: "/about",
 });
 
@@ -92,7 +92,7 @@ export default function AboutPage() {
       <section aria-labelledby="ident-heading" className="wrap columns-brand gap-y-6 pb-18 lg:pb-32">
         <div className="col-span-4 lg:col-span-4">
           <h2 id="ident-heading" className="type-h1">
-            Four seconds, tuned like a game
+            Four seconds, one small disaster
           </h2>
           <p className="mt-4 max-w-[36ch]">
             Our studio ident is one jump with a problem in the middle. It has sound effects and no
@@ -113,7 +113,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <ClosingCall title="Come and play" body="Clients, collaborators and people with strange ideas are all welcome." action="Say hello" />
+      <ClosingCall title="Come and tell us one" body="Clients, collaborators and people with strange ideas are all welcome." action="Say hello" />
     </>
   );
 }

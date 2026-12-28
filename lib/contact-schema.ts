@@ -1,9 +1,9 @@
 import { z } from "zod";
 
 export const enquiryTypes = {
-  game: "Game project",
-  project: "Other project",
-  shop: "Tools and courses",
+  animation: "Animation project",
+  story: "Story development",
+  cinematic: "Game cinematic",
   other: "Something else",
 } as const;
 

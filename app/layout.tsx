@@ -9,7 +9,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "serioussilly. Independent game studio", template: "%s | serioussilly" },
+  title: { default: "serioussilly. Storytelling and animation studio", template: "%s | serioussilly" },
   description: studio.description,
 };
 

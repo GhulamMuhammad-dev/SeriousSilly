@@ -20,7 +20,7 @@ export type SceneMedia = {
 
 export type ImageMedia = {
   kind: "image";
-  /** Path inside /public, for example "/work/my-game/cover.jpg". */
+  /** Path inside /public, for example "/work/my-film/cover.jpg". */
   src: string;
   alt: string;
   width: number;
@@ -43,7 +43,7 @@ export type VideoMedia = {
 
 export type Media = SceneMedia | ImageMedia | VideoMedia;
 
-export type ProjectType = "game" | "branded" | "film" | "prototype";
+export type ProjectType = "film" | "series" | "brand" | "cinematic";
 
 export type Project = {
   slug: string;
@@ -56,7 +56,8 @@ export type Project = {
   /** Shown on the home page, in file order. */
   featured?: boolean;
   year?: string;
-  platforms?: string[];
+  /** Technique, and where it is shown if that matters. */
+  formats?: string[];
   /** Leave out until the client has agreed to be named. */
   client?: string;
   link?: { label: string; href: string };

@@ -1,40 +1,40 @@
-/** Studio facts used across the site. Copy comes from Brand Kit v1.0. */
+/** Studio facts used across the site. The name and tagline come from Brand Kit v1.0. */
 export const studio = {
   name: "serioussilly",
   tagline: "We tune the bounce.",
   email: "graphicbygm@gmail.com",
   description:
-    "serioussilly is an independent game development and entertainment studio. We build responsive, surprising games for ourselves and for publishers, brands and startups.",
+    "serioussilly is an independent storytelling and animation studio. We write, design and animate films, series, brand stories and game cinematics.",
   /** Add profiles here and they appear in the footer, contact page and structured data. */
   socials: [] as { label: string; href: string }[],
 };
 
 export const story = [
-  "A player lines up a jump. Somewhere behind that jump are decisions about speed, gravity, and how late a button press can still count. The player has a different question. Can I land on my friend’s head?",
-  "That gap is where serioussilly lives. One half of our name cares about every frame. The other half wants to see what happens when the landing spot starts running away.",
+  "A ball drops. Somewhere behind that drop are decisions about weight, timing and how long to wait before it lands. The audience has a different question. Is it going to be all right?",
+  "That gap is where serioussilly lives. One half of our name cares about every frame. The other half wants to see what happens when the ground starts running away.",
 ];
 
 export const manifesto = [
-  "Make the jump feel right.",
-  "Give the landing a little room.",
-  "Let somebody try the shortcut.",
-  "Watch what they do when they think nobody’s looking.",
+  "Find the feeling first.",
+  "Draw it badly, and draw it today.",
+  "Give the pause a little room.",
+  "Watch their faces, not the screen.",
   "If the whole room laughs, find out why.",
-  "Then make sure they can do it again.",
+  "Then make sure it works again.",
 ];
 
 export const values = [
   {
-    title: "Respect the player’s time",
-    body: "Keep the first attempt inviting and the next one close at hand.",
+    title: "Respect the audience’s time",
+    body: "Start late, leave early, and never explain what a look can say.",
   },
   {
     title: "Sweat the timing",
-    body: "Treat the pause before a punchline with the same care as the timing of a jump.",
+    body: "Treat the pause before a punchline with the same care as the punchline.",
   },
   {
     title: "Leave room for mischief",
-    body: "When a playtester invents a new way through a level, try it before fixing it.",
+    body: "When a character does something we didn’t plan, follow them for a while before fixing it.",
   },
   {
     title: "Own the miss",

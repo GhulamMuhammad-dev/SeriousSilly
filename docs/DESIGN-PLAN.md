@@ -35,11 +35,11 @@ This is the brand promise as a toy: controls you can trust, results you did not 
 
 ## Layout by page
 
-- **Home.** Stage, then the introduction and tuner on the stage floor. Featured work as posters of unequal size. Services on a Tangerine field. Products as tickets. Closing call on Ink with the ring motif.
+- **Home.** Stage, then the introduction and tuner on the stage floor. Featured work as posters of unequal size. Services on a Tangerine field. Products as tickets, once there are products. Closing call on Ink with the ring motif.
 - **Work.** Posters in a repeating 7/5, 5/7, 12 rhythm computed from the number of results, so no filter leaves a hole.
 - **Case study.** Cover poster, facts line, overview, the problem and the fix side by side, gallery, quiet credits, next project as a full-width poster.
 - **Services.** Each service starts with the sentence a client would actually say. The process is a staircase that a ball climbs as you scroll.
-- **Shop.** Products are tickets (the kit's Ticket shape) with a stub holding the price and the action. On the product page the stub becomes the sticky buy panel.
+- **Shop.** Closed until there is something to sell. Products are tickets (the kit's Ticket shape) with a stub holding the price and the action. On the product page the stub becomes the sticky buy panel.
 - **About.** Story from the kit, the manifesto set large with a ball dropping line by line, values, the studio ident film. The team section stays hidden until there is a team to show.
 - **Contact.** Form first, the Flick illustration beside it.
 - **404.** 4, ball, 4.

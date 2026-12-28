@@ -158,7 +158,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
 
       <ClosingCall
         title="Want us to do it?"
-        body="If you need this problem solved in your own game, we can join your team."
+        body="If you need this done for your own story, we can join your team."
       />
 
       {!sample && (

@@ -9,8 +9,6 @@ The site works today, but these need facts only the studio has.
 | Needed | Where it goes |
 |---|---|
 | Real projects, replacing the samples | `content/projects.ts` |
-| Real products, prices, licences and FAQ answers | `content/products.ts` |
-| Checkout links | `checkoutUrl` in `content/products.ts` |
 | Gmail App Password | `GMAIL_APP_PASSWORD` |
 | Production domain | `NEXT_PUBLIC_SITE_URL` |
 | Upstash Redis details (recommended) | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` |
@@ -18,16 +16,15 @@ The site works today, but these need facts only the studio has.
 | Team members | `content/team.ts` |
 | Legal review of the drafts | `app/privacy/page.tsx`, `app/terms/page.tsx` |
 
-**Please confirm these, which we wrote for you:** the five services and the process steps (`content/services.ts`), the introduction on the home page, and the budget ranges in US dollars (`lib/contact-schema.ts`).
+**Please confirm these, which we wrote for you:** the five services and the process steps (`content/services.ts`), the introduction on the home page, the studio story, manifesto and values (`content/studio.ts`), and the budget ranges in US dollars (`lib/contact-schema.ts`).
 
 ### Sample entries on the site
 
 All are fictional, labelled "Sample" wherever they appear, left out of the sitemap and marked `noindex`.
 
-- Projects: Loose Marbles (the brand kit's own fictional example), One More Try, Queue Jumper, The Last Bounce, Sprung
-- Products: Bounce Kit, Tuning the Jump, Playtest Notebook
+- Projects: Loose Marbles (named after the brand kit's fictional example), One More Try, Queue Jumper, The Last Bounce, Sprung
 
-Their pictures are brand kit illustrations, not game footage.
+Their pictures are brand kit illustrations, not film stills.
 
 ## Run it locally
 
@@ -84,6 +81,8 @@ Add an object to the list in `content/projects.ts`. TypeScript points out anythi
 
 ## Add a product
 
+The shop is closed while `content/products.ts` is empty: no menu link, no home page section, and `/shop` is not found. The first product brings it all back. Review the wording in `app/shop/page.tsx` when that happens.
+
 Add an object to `content/products.ts`. Set `checkoutUrl` to the Gumroad, Lemon Squeezy or Stripe page and the button becomes "Get the tool" or "Get the course". Without it the button is "Ask about this" and opens the contact form with the product filled in.
 
 ## Deploy
@@ -121,6 +120,7 @@ Colours and type live in `@theme` at the top of `app/globals.css`. Set `data-fie
 
 **Content**
 
+- **The studio tells and animates stories.** Brand Kit v1.0 describes a game studio, so its story, manifesto, values and share image text were rewritten. The name, tagline and look are unchanged.
 - No invented clients, testimonials, awards, statistics or people. The team section and social links stay hidden until filled in.
 - Sample pages are `noindex`, so Lighthouse gives them a lower SEO score. That ends when the `sample` flag goes.
 

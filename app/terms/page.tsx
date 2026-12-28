@@ -1,4 +1,5 @@
 import { LegalPage } from "@/components/LegalPage";
+import { products } from "@/content/products";
 import { studio } from "@/content/studio";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -21,13 +22,17 @@ export default function TermsPage() {
             "You are welcome to browse, share links and play with the headline. Please do not try to break the site or misuse the contact form.",
           ],
         },
-        {
-          heading: "Tools and courses",
-          body: [
-            "Each product page states its price, licence and requirements. Payment and delivery are handled by our payment provider, and its terms apply to the purchase.",
-            "[To confirm: licence terms, refund policy and support period.]",
-          ],
-        },
+        ...(products.length > 0
+          ? [
+              {
+                heading: "Tools and courses",
+                body: [
+                  "Each product page states its price, licence and requirements. Payment and delivery are handled by our payment provider, and its terms apply to the purchase.",
+                  "[To confirm: licence terms, refund policy and support period.]",
+                ],
+              },
+            ]
+          : []),
         {
           heading: "Our work",
           body: [

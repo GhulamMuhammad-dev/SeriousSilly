@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Services",
   description:
-    "Hire serioussilly for full game development, game feel and co-development, branded games, prototypes, trailers and animation.",
+    "Hire serioussilly for short films and series, story development, brand stories, game cinematics and trailers, and character design and animation.",
   path: "/services",
 });
 
@@ -19,7 +19,7 @@ export default function ServicesPage() {
         title="Bring us the odd one"
         intro="Clients tend to arrive with one of these sentences. If yours is on the list, you’re in the right place. If it isn’t, we’d like to hear it."
       >
-        <ButtonLink href="/contact?type=game" className="mt-8">
+        <ButtonLink href="/contact?type=animation" className="mt-8">
           Start a project
         </ButtonLink>
       </PageHeader>

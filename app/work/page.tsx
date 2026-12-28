@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Work",
   description:
-    "Games, branded games, prototypes and animation by serioussilly, an independent game and entertainment studio.",
+    "Short films, series, brand stories and game cinematics by serioussilly, an independent storytelling and animation studio.",
   path: "/work",
 });
 
@@ -21,7 +21,7 @@ export default function WorkPage() {
     <>
       <PageHeader
         title="Things we made bounce"
-        intro="Each one started with a small question about how something should feel. Open one to see how we answered it."
+        intro="Each one started with a small question about what the audience should feel. Open one to see how we answered it."
       />
       {projects.length > 0 ? (
         <FilterGrid
@@ -43,7 +43,7 @@ export default function WorkPage() {
       )}
       <ClosingCall
         title="Yours could go here"
-        body="Tell us what you’re making and where it’s stuck. We’ll tell you what we’d try first."
+        body="Tell us the story and where it’s stuck. We’ll tell you what we’d try first."
       />
     </>
   );

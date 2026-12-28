@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Contact",
-  description: "Start a project with serioussilly, or ask about our tools and courses.",
+  description: "Start a project with serioussilly, or tell us about a story you’d like animated.",
   path: "/contact",
 });
 
@@ -19,7 +19,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
   const query = await searchParams;
   // Only names we already know are put in the form, never text from the URL.
   const product = typeof query.product === "string" ? getProduct(query.product) : undefined;
-  const type = product ? "shop" : isEnquiryType(query.type) ? query.type : "";
+  const type = product ? "other" : isEnquiryType(query.type) ? query.type : "";
 
   return (
     <>
