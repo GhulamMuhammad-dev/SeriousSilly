@@ -6,11 +6,23 @@ import { Icon } from "@/components/ui/Icon";
 /** Phones, held either way up. */
 const PHONE = "(max-width: 47.99rem), (pointer: coarse) and (max-height: 31.25rem)";
 
-/** Played in order, then from the start. `tint` is how dark the ink over the footage is. */
-const CLIPS = [
+type Clip = {
+  name: string;
+  /** How dark the ink over the footage is. */
+  tint: string;
+  poster?: string;
+  /** Height of each black bar baked into the footage, as a share of the frame. They get cropped. */
+  bars?: number;
+  /** Which part stays in view when the sides are cropped, from 0% (left) to 100% (right). */
+  focus?: string;
+};
+
+/** Played in order, then from the start. */
+const CLIPS: Clip[] = [
   { name: "hero_loop", poster: "/media/hero_loop_poster.webp", tint: "55%" },
-  { name: "shooter_loop", poster: undefined, tint: "68%" },
-  { name: "card_loop", poster: undefined, tint: "66%" },
+  { name: "shooter_loop", tint: "68%" },
+  { name: "card_loop", tint: "66%" },
+  { name: "boss_loop", tint: "55%", bars: 0.132, focus: "60%" },
 ];
 
 /** The next clip opens this long before the current one ends. Longer than the CSS iris. */
@@ -92,14 +104,14 @@ export function HeroVideo() {
   return (
     <>
       <div className="stage-video" aria-hidden="true">
-        {CLIPS.map(({ name, poster, tint }, index) => (
+        {CLIPS.map(({ name, poster, tint, bars, focus }, index) => (
           <div
             key={name}
             className="stage-clip"
             data-current={index === current || undefined}
             data-previous={index === previous || undefined}
             data-opening={(swapped && index === current) || undefined}
-            style={{ "--tint": tint } as React.CSSProperties}
+            style={{ "--tint": tint, "--bars": bars, "--focus": focus } as React.CSSProperties}
           >
             <video
               ref={(element) => {

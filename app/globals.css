@@ -377,11 +377,16 @@
       clip-path: circle(150% at var(--bx) var(--by));
     }
   }
+  /* Footage with black bars is made taller, which pushes them out of view. */
   .stage-clip video {
+    --full: calc(100% / (1 - 2 * var(--bars, 0)));
+    position: absolute;
+    top: calc(-1 * var(--bars, 0) * var(--full));
     width: 100%;
-    height: 100%;
+    max-width: none;
+    height: var(--full);
     object-fit: cover;
-    object-position: 78% 62%;
+    object-position: var(--focus, 78%) 62%;
   }
   /* The tint that keeps the headline and the ball readable over the footage. */
   .stage-clip::after {
